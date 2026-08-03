@@ -80,12 +80,14 @@ const makeQuiz = field => {
   return { field, words, options: shuffle([...Array(words.length).keys()]), selected: null, matched: new Set(), status: "", translations: [], ready: false, loading: null };
 };
 const quizzes = { characters: makeQuiz("hanzi"), phrases: makeQuiz("phrase"), sentences: makeQuiz("sentence") };
-const writingPool = ["一", "人", "大", "小", "水", "火", "书", "门", "上", "下", "中", "女", "手"];
-const writingWords = writingPool.map(character => vocabulary.find(word => word.hanzi === character)).filter(Boolean);
+const writingWords = [...new Map(vocabulary.filter(word => [...word.hanzi].length === 1).map(word => [word.hanzi, word])).values()];
 let writingWord = null;
+let writingBag = [];
 function nextUnlearnedWritingWord() {
   const available = writingWords.filter(word => !learnedCards.has(cardKey(word)));
-  return available.length ? available[Math.floor(Math.random() * available.length)] : null;
+  writingBag = writingBag.filter(word => available.some(candidate => candidate.hanzi === word.hanzi));
+  if (!writingBag.length) writingBag = shuffle(available);
+  return writingBag.pop() || null;
 }
 const originNotes = {
   "一": { icon: "━", story: "一 began as a single horizontal mark: one simple line for the idea of “one.”" },

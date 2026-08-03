@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mandarin Night Study</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header class="hero">
+        <p class="eyebrow">MANDARIN STUDY DECK</p>
+        <h1>Learn one character<br /><em>at a time.</em></h1>
+        <p class="intro">Hover a card to uncover its meaning, a useful phrase, and an example sentence.</p>
+        <div class="controls">
+          <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search pinyin, Chinese, or English" autocomplete="off" /></label>
+          <button id="shuffle" type="button">↻ Shuffle cards</button>
+        </div>
+      </header>
+
+      <nav id="filters" aria-label="Vocabulary topics"></nav>
+      <nav id="progress-filters" aria-label="Learning progress"></nav>
+      <div class="deck-meta"><span id="count"></span><span>Hover or tap any card to reveal</span></div>
+      <section id="deck" class="deck" aria-live="polite"></section>
+    </main>
+    <template id="card-template">
+      <article class="card" tabindex="0" role="button" aria-label="Reveal study card">
+        <button class="learned" type="button" aria-label="Mark as learned">Learned</button>
+        <button class="speak" type="button" aria-label="Hear pronunciation" title="Hear pronunciation">♬</button>
+        <div class="card-front"><span class="hanzi"></span><span class="pinyin"></span></div>
+        <div class="card-back"><span class="back-label">MEANING</span><p class="meaning"></p><div class="divider"></div><span class="back-label">USEFUL PHRASE</span><p class="phrase chinese"></p><p class="phrase-pinyin pronunciation"></p><p class="phrase-english translation"></p><span class="back-label sentence-label">EXAMPLE</span><p class="sentence chinese"></p><p class="sentence-pinyin pronunciation"></p><p class="sentence-english translation"></p></div>
+      </article>
+    </template>
+    <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7/dist/hanzi-writer.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

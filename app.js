@@ -37,6 +37,9 @@ vocabulary.forEach(word => { word.pinyin = tones[word.hanzi] || word.pinyin; });
 const extraSounds = { "个":"ge","两":"liǎng","本":"běn","元":"yuán","点":"diǎn","分":"fēn","钟":"zhōng","块":"kuài","很":"hěn","爱":"ài","妈":"mā","爸":"bà","做":"zuò","头":"tóu","疼":"téng","眼":"yǎn","睛":"jīng","耳":"ěr","朵":"duo","鼻":"bí","嘴":"zuǐ","牙":"yá","肩":"jiān","手":"shǒu","腿":"tuǐ","脚":"jiǎo","爱":"ài","亲":"qīn","间":"jiān","户":"hu","子":"zi","支":"zhī","白":"bái","这":"zhè","请":"qǐng","在":"zài","没":"méi","想":"xiǎng","杯":"bēi","件":"jiàn","顶":"dǐng","把":"bǎ","哪":"nǎ","哪儿":"nǎr","会":"huì","从":"cóng","太":"tài","座":"zuò","离":"lí","得":"de","吗":"ma","进":"jìn","谢":"xiè","再":"zài","见":"jiàn","一":"yī","了":"le","吧":"ba","呢":"ne","里":"lǐ","儿":"ér" };
 const soundParts = Object.entries({...tones, ...extraSounds}).sort(([a], [b]) => b.length - a.length);
 function toPinyin(text) {
+  if (window.pinyinPro?.pinyin) {
+    return window.pinyinPro.pinyin(text, { toneType: "symbol", nonZh: "removed" }).replace(/\s+/g, " ").trim();
+  }
   let result = text;
   soundParts.forEach(([hanzi, pinyin]) => { result = result.split(hanzi).join(` ${pinyin} `); });
   return result.replace(/[。！？，、]/g, "").replace(/\s+/g, " ").trim();

@@ -30,8 +30,11 @@ button:hover { background:var(--lime); color:#101111; border-color:var(--lime); 
 .learned:hover,.learned:focus { color:var(--night); }
 .card.is-learned .learned { color:var(--night); background:var(--lime); border-color:var(--lime); }
 .card.is-learned .card-front { border-color:#668334; }
-.card:hover .card-front,.card:focus .card-front,.card.revealed .card-front { transform:rotateY(180deg); }
-.card:hover .card-back,.card:focus .card-back,.card.revealed .card-back { transform:rotateY(360deg); border-color:var(--lime); }
+.card:hover .card-front,.card.revealed .card-front { transform:rotateY(180deg); }
+.card:hover .card-back,.card.revealed .card-back { transform:rotateY(360deg); border-color:var(--lime); }
+.card.front-locked .card-front,.card.front-locked:hover .card-front { transform:rotateY(0); }
+.card.front-locked .card-back,.card.front-locked:hover .card-back { transform:rotateY(180deg); }
+.card:focus-visible .card-front { box-shadow:0 0 0 2px var(--lime); }
 .card:hover .card-front { border-color:var(--lime); }
 .hanzi { font-family:"Noto Sans SC",sans-serif; font-size:4rem; line-height:1; font-weight:500; max-width:100%; overflow-wrap:anywhere; text-align:center; }
 .compact-hanzi .hanzi { font-size:clamp(1.8rem, 3.1vw, 2.55rem); line-height:1.2; }

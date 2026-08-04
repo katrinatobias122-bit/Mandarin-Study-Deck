@@ -191,7 +191,13 @@ function renderDeck() {
       utterance.pitch = 0.76;
       window.speechSynthesis.speak(utterance);
     });
-    card.addEventListener("click", () => { card.classList.toggle("revealed"); loadTranslations(); });
+    card.addEventListener("click", () => {
+      const wasRevealed = card.classList.contains("revealed");
+      card.classList.toggle("revealed", !wasRevealed);
+      card.classList.toggle("front-locked", wasRevealed);
+      loadTranslations();
+    });
+    card.addEventListener("mouseleave", () => card.classList.remove("front-locked"));
     card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); card.classList.toggle("revealed"); } });
     deck.append(card);
   });
